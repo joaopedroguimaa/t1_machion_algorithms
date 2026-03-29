@@ -4,14 +4,33 @@ public class NossoVetor {
   private int ocupacao;
   private int[] vetor;
 
+  private long comparacoes;
+  private long trocas;
+
   public NossoVetor(int tamanho) {
     vetor = new int[tamanho];
     ocupacao = 0;
+    zerarContadores();
   }
 
   public NossoVetor() {
     this(10);
   }
+
+
+  public void zerarContadores() {
+    comparacoes = 0;
+    trocas = 0;
+  }
+
+  public long getComparacoes() {
+    return comparacoes;
+  }
+
+  public long getTrocas() {
+    return trocas;
+  }
+
 
   public void inserir(int i) {
     if (estaCheio())
@@ -22,16 +41,10 @@ public class NossoVetor {
   public int getTamanho() {
     return vetor.length;
   }
-  // public int remover() {
-  // if (!estaVazio()) {
-  // int aux = vetor[--ocupacao];
-  // if (vetor.length >= 6 && ocupacao <= vetor.length / 4)
-  // redimensiona(vetor.length / 2);
-  // return aux;
-  // }
-  // else
-  // return -1;
-  // }
+
+  public int getOcupacao() {
+    return ocupacao;
+  }
 
   public int remover() {
     if (estaVazio())
@@ -50,23 +63,6 @@ public class NossoVetor {
     return ocupacao == 0;
   }
 
-  // private void dobraVetor () {
-  // int[] temp = new int[vetor.length*2]; //temporário alocado com o dobro do
-  // tamanho
-  // for (int i=0; i < ocupacao; i++) { //copiando elementos do vetor para o
-  // temporário
-  // temp[i] = vetor[i];
-  // }
-  // vetor = temp; //a variável de referência vetor "aponta" para a região
-  // "temporária"
-  // }
-  // private void reduzVetor() {
-  // int[] temp = new int[vetor.length/2];
-  // for (int i=0; i< ocupacao; i++) {
-  // temp[i] = vetor[i];
-  // }
-  // vetor = temp;
-  // }
   private void redimensiona(int novoTamanho) {
     int[] temp = new int[novoTamanho];
     for (int i = 0; i < ocupacao; i++) {
@@ -106,38 +102,104 @@ public class NossoVetor {
     ocupacao = vetor.length;
   }
 
+  public void copiarDe(NossoVetor outro) {
+    for (int i = 0; i < vetor.length; i++) {
+      vetor[i] = outro.vetor[i];
+    }
+    ocupacao = outro.ocupacao;
+  }
+
+
   public void bubbleSort() {
+    zerarContadores();
     for (int i = 1; i < vetor.length; i++) {
       for (int j = 0; j < vetor.length - i; j++) {
+        comparacoes++;                          
         if (vetor[j] > vetor[j + 1]) {
           int aux = vetor[j];
           vetor[j] = vetor[j + 1];
           vetor[j + 1] = aux;
+          trocas++;                             
         }
       }
     }
   }
 
+ 
   public void selectionSort() {
+    zerarContadores();
     for (int i = 0; i < vetor.length - 1; ++i) {
       int min = i;
-      for (int j = i + 1; j < vetor.length; ++j)
+      for (int j = i + 1; j < vetor.length; ++j) {
+        comparacoes++;                         
         if (vetor[j] < vetor[min])
           min = j;
-      int x = vetor[i];
-      vetor[i] = vetor[min];
-      vetor[min] = x;
+      }
+      if (min != i) {
+        int x = vetor[i];
+        vetor[i] = vetor[min];
+        vetor[min] = x;
+        trocas++;                               
+      }
     }
   }
 
+ 
   public void insertionSort() {
+    zerarContadores();
     for (int j = 1; j < vetor.length; ++j) {
       int x = vetor[j];
       int i;
-      for (i = j - 1; i >= 0 && vetor[i] > x; --i)
-        vetor[i + 1] = vetor[i];
+      for (i = j - 1; i >= 0; --i) {
+        comparacoes++;                          
+        if (vetor[i] > x) {
+          vetor[i + 1] = vetor[i];
+          trocas++;                             
+        } else {
+          break;
+        }
+      }
       vetor[i + 1] = x;
     }
+  }
+
+  public int elementoNaPosicao(int pos) {
+    return vetor[pos];
+  }
+
+  /**
+   * Busca Linear – percorre o vetor sequencialmente.
+   * @return índice do elemento ou -1 se não encontrado.
+   */
+  public int buscaLinear(int valor) {
+    zerarContadores();
+    for (int i = 0; i < ocupacao; i++) {
+      comparacoes++;                          
+      if (vetor[i] == valor)
+        return i;
+    }
+    return -1;
+  }
+
+  /**
+   * Busca Binária – requer vetor ordenado.
+   * @return índice do elemento ou -1 se não encontrado.
+   */
+  public int buscaBinaria(int valor) {
+    zerarContadores();
+    int inicio = 0, fim = ocupacao - 1;
+    while (inicio <= fim) {
+      int meio = (inicio + fim) / 2;
+      comparacoes++;                            /
+      if (vetor[meio] == valor)
+        return meio;
+      comparacoes++;                            
+      if (vetor[meio] < valor)
+        inicio = meio + 1;
+      else
+        fim = meio - 1;
+    }
+    return -1;
   }
 }
 

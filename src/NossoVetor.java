@@ -190,7 +190,7 @@ public class NossoVetor {
     int inicio = 0, fim = ocupacao - 1;
     while (inicio <= fim) {
       int meio = (inicio + fim) / 2;
-      comparacoes++;                            /
+      comparacoes++;
       if (vetor[meio] == valor)
         return meio;
       comparacoes++;                            
